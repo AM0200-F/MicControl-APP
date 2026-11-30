@@ -46,13 +46,13 @@ interface and six languages.
 
 ## Download
 
-Latest release: **[all files and notes](https://github.com/qubik89/DJIMic3/releases/latest)**
+Latest release: **[all files and notes](https://github.com/qubik89/MicControl-APP/releases/latest)**
 
 | Platform | Download | Status |
 | --- | --- | --- |
-| macOS (Apple Silicon) | [DJI-Mic-Control_macOS_arm64.dmg](https://github.com/qubik89/DJIMic3/releases/latest/download/DJI-Mic-Control_macOS_arm64.dmg) | Signed and notarized; tested with a DJI Mic 3 |
-| Windows 10/11 (x64) | [Installer](https://github.com/qubik89/DJIMic3/releases/latest/download/DJI-Mic-Control_Windows_x64_setup.exe) · [portable .exe](https://github.com/qubik89/DJIMic3/releases/latest/download/DJI-Mic-Control_Windows_x64_portable.exe) | Built automatically, not yet tested on hardware |
-| Linux (x64) | [.deb](https://github.com/qubik89/DJIMic3/releases/latest/download/DJI-Mic-Control_Linux_amd64.deb) · [.rpm](https://github.com/qubik89/DJIMic3/releases/latest/download/DJI-Mic-Control_Linux_x86_64.rpm) · [AppImage](https://github.com/qubik89/DJIMic3/releases/latest/download/DJI-Mic-Control_Linux_amd64.AppImage) | Built automatically, not yet tested on hardware |
+| macOS (Apple Silicon) | [DJI-Mic-Control_macOS_arm64.dmg](https://github.com/qubik89/MicControl-APP/releases/latest/download/DJI-Mic-Control_macOS_arm64.dmg) | Signed and notarized; tested with a DJI Mic 3 |
+| Windows 10/11 (x64) | [Installer](https://github.com/qubik89/MicControl-APP/releases/latest/download/DJI-Mic-Control_Windows_x64_setup.exe) · [portable .exe](https://github.com/qubik89/MicControl-APP/releases/latest/download/DJI-Mic-Control_Windows_x64_portable.exe) | Built automatically, not yet tested on hardware |
+| Linux (x64) | [.deb](https://github.com/qubik89/MicControl-APP/releases/latest/download/DJI-Mic-Control_Linux_amd64.deb) · [.rpm](https://github.com/qubik89/MicControl-APP/releases/latest/download/DJI-Mic-Control_Linux_x86_64.rpm) · [AppImage](https://github.com/qubik89/MicControl-APP/releases/latest/download/DJI-Mic-Control_Linux_amd64.AppImage) | Built automatically, not yet tested on hardware |
 | Android 7+ (arm64) | APK, [built from source](#android) for now | Preview, not yet tested on hardware |
 
 Checksums are in `SHA256SUMS.txt` on each release. Windows builds follow this
@@ -145,7 +145,7 @@ shows only the controls that receiver and each connected transmitter support.
 
 **Something not working, or a model that isn't listed?** Open the diagnostic
 report (the **?** button, or the link under "No microphone connected"), copy it
-and paste it into a [new issue](https://github.com/qubik89/DJIMic3/issues/new).
+and paste it into a [new issue](https://github.com/qubik89/MicControl-APP/issues/new).
 It lists every DJI USB device the computer sees with its interfaces, why one
 couldn't be opened, the commands sent and how the receiver answered, and raw
 frames, with serial numbers cut to their last four characters.

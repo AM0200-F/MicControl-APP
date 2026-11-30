@@ -11,7 +11,7 @@ use tauri_plugin_opener::OpenerExt;
 pub const SUPPORT_URL: &str = "https://ko-fi.com/qubik";
 
 /// Where users report problems (opened from the diagnostic report).
-pub const ISSUES_URL: &str = "https://github.com/qubik89/DJIMic3/issues/new";
+pub const ISSUES_URL: &str = "https://github.com/qubik89/MicControl-APP/issues/new";
 
 /// Everything the UI needs for one render, fetched in a single call.
 #[derive(Serialize)]
