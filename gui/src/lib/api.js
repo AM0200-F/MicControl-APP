@@ -73,3 +73,24 @@ export function firmwareReveal(file) {
 export function firmwareEject(drive) {
   return invoke("firmware_eject", { drive });
 }
+
+/**
+ * Is there a newer Mic Control? Resolves to { version, current, date, install }
+ * or null. Desktop only, and only called with online checks allowed.
+ */
+export function appUpdateCheck() {
+  return invoke("app_update_check");
+}
+
+/**
+ * Download, check, install and restart. Progress arrives as
+ * `app-update-progress` events ({ done, total, installing }).
+ */
+export function appUpdateInstall() {
+  return invoke("app_update_install");
+}
+
+/** Open "download" (the latest release) or "changelog" (miccontrol.app). */
+export function openAppPage(page) {
+  return invoke("open_app_page", { page });
+}

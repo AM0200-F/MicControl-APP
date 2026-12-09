@@ -104,6 +104,7 @@
   }
   // At most once a day, and only if the user allowed it (firmwareCheck.js).
   firmwareCheck.refresh();
+  if (!isMobile) firmwareCheck.refreshApp();
   let udev = $state(null);
 
   const devices = $derived(snap?.devices ?? []);
@@ -470,7 +471,7 @@
   {/if}
 
   {#if selectedDevice && rawStatus}
-    <FirmwareNotice status={rawStatus} onwizard={isMobile ? null : openFirmware} />
+    <FirmwareNotice status={rawStatus} onwizard={isMobile ? null : openFirmware} desktop={!isMobile} />
   {/if}
 
   <main class="main">
@@ -551,6 +552,7 @@
   <DiagnosticsModal
     onclose={() => (showDiagnostics = false)}
     onfirmware={isMobile ? null : () => ((showDiagnostics = false), openFirmware())}
+    desktop={!isMobile}
   />
 {/if}
 

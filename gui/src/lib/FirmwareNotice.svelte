@@ -1,13 +1,37 @@
 <script>
-  // A slim bar above the device panel. It says when DJI has newer firmware
-  // for the connected receiver or transmitters (see firmwareCheck.js), or,
-  // once, asks whether to check online for firmware released after this
-  // version of the app.
+  // A slim bar above the device panel. It says when there's a newer Mic
+  // Control (desktop), or when DJI has newer firmware for the connected
+  // receiver or transmitters (see firmwareCheck.js), or, once, asks whether to
+  // check online for versions released after this copy of the app.
+  import { listen } from "@tauri-apps/api/event";
   import { t } from "./i18n.js";
-  import { table, online, ignored, updatesFor, ignore, setOnline, ONLINE_URL } from "./firmwareCheck.js";
-  import { openFirmwarePage } from "./api.js";
+  import { table, online, ignored, updatesFor, ignore, setOnline, appUpdate, ONLINE_URL } from "./firmwareCheck.js";
+  import { openFirmwarePage, appUpdateInstall, openAppPage } from "./api.js";
 
-  let { status, onwizard = null } = $props();
+  // `desktop`: the app can update itself, so the question covers it too.
+  let { status, onwizard = null, desktop = false } = $props();
+
+  // ---- Mic Control itself ----
+  const app = $derived($appUpdate && !$ignored.includes(`app@${$appUpdate.version}`) ? $appUpdate : null);
+  const recording = $derived((status?.tx ?? []).some((tx) => tx?.settings?.record === "on"));
+  /** null, or { done, total, installing } while updating. */
+  let progress = $state(null);
+  let failed = $state("");
+
+  async function updateApp() {
+    failed = "";
+    progress = { done: 0, total: null, installing: false };
+    const off = await listen("app-update-progress", (e) => (progress = e.payload));
+    try {
+      await appUpdateInstall(); // restarts the app on success
+    } catch (e) {
+      failed = String(e?.message ?? e);
+      progress = null;
+    } finally {
+      off();
+    }
+  }
+  const percent = $derived(progress?.total ? Math.min(100, Math.floor((progress.done / progress.total) * 100)) : null);
 
   const updates = $derived(updatesFor(status, $table, $ignored));
   const host = new URL(ONLINE_URL).host;
@@ -32,7 +56,42 @@
   }
 </script>
 
-{#if updates.length}
+{#if app}
+  <div class="fw-bar app" role="status">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <span>
+      {#if progress?.installing}
+        {$t("Installing Mic Control {version}…", { version: app.version })}
+      {:else if progress}
+        {percent == null
+          ? $t("Downloading Mic Control {version}…", { version: app.version })
+          : $t("Downloading Mic Control {version}… {percent}%", { version: app.version, percent })}
+      {:else if failed}
+        {$t("The update didn't work: {error}", { error: failed })}
+      {:else}
+        {$t("Mic Control {version} is available (you have {current}).", { version: app.version, current: app.current })}
+      {/if}
+    </span>
+    {#if !progress}
+      <button onclick={() => openAppPage("changelog").catch(() => {})}>{$t("What's new")}</button>
+      {#if app.install && !failed}
+        <button
+          class="primary"
+          disabled={recording}
+          title={recording ? $t("Stop recording first") : null}
+          onclick={updateApp}>{$t("Update and restart")}</button
+        >
+      {:else}
+        <button class="primary" onclick={() => openAppPage("download").catch(() => {})}>{$t("Download")}</button>
+      {/if}
+      <button class="x" onclick={() => ignore("app", app.version)} aria-label={$t("Hide until the next version")} title={$t("Hide until the next version")}>
+        <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" /></svg>
+      </button>
+    {/if}
+  </div>
+{:else if updates.length}
   <div class="fw-bar" role="status">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
@@ -63,7 +122,11 @@
 {:else if $online === null && status?.connected}
   <div class="fw-bar ask" role="status">
     <span>
-      {$t("Check online for new DJI firmware? Once a day the app downloads a short list of versions from {host}. Nothing about you or your microphones is sent.", { host })}
+      {#if desktop}
+        {$t("Check online for updates? Once a day the app downloads a short list of versions (Mic Control and DJI firmware) from {host}. Nothing about you or your microphones is sent.", { host })}
+      {:else}
+        {$t("Check online for new DJI firmware? Once a day the app downloads a short list of versions from {host}. Nothing about you or your microphones is sent.", { host })}
+      {/if}
     </span>
     <button onclick={() => setOnline(true)}>{$t("Check online")}</button>
     <button class="plain" onclick={() => setOnline(false)}>{$t("No, thanks")}</button>
@@ -89,6 +152,22 @@
   .fw-bar > svg {
     color: var(--warn);
     flex: 0 0 auto;
+  }
+  .fw-bar.app {
+    background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+    border-bottom-color: color-mix(in srgb, var(--accent) 28%, transparent);
+  }
+  .fw-bar.app > svg {
+    color: var(--accent);
+  }
+  .primary {
+    border-color: transparent;
+    background: var(--accent);
+    color: var(--accent-contrast);
+  }
+  button:disabled {
+    opacity: 0.5;
+    cursor: default;
   }
   span {
     flex: 1 1 auto;

@@ -10,7 +10,10 @@
 //   demo.html?lang=es&scene=live   both transmitters recording, TX2 muted
 //   demo.html?fwdrives=0           firmware wizard: only a Mic 3 drive plugged in
 //   demo.html?fw=old               older firmware: the "new firmware" bar shows
-//   demo.html?fwask=1              not asked yet about checking for firmware online
+//   demo.html?fwask=1              not asked yet about checking online for updates
+//   demo.html?app=update           a newer Mic Control (with online checks on);
+//                                  app=download: a copy that can't update itself,
+//                                  app=fail: the update fails
 //
 // window.demo.step(unit, step) pushes a wireless step to the wizard, e.g.
 // demo.step("tx", { step: "confirm", pin: "4821" }).
@@ -28,10 +31,12 @@ if (params.get("scene") === "live") liveScene();
 let clockOffset = 0;
 const realNow = Date.now.bind(Date);
 Date.now = () => realNow() + clockOffset;
-// The firmware check: asked already (no online check) unless `fwask=1`.
+// The online checks: asked already (and off) unless `fwask=1`; on with `app=`.
+const appMode = params.get("app");
 localStorage.removeItem("djimic.firmware.ignored");
+localStorage.removeItem("djimic.app.update");
 if (params.get("fwask") === "1") localStorage.removeItem("djimic.firmware.online");
-else localStorage.setItem("djimic.firmware.online", JSON.stringify("off"));
+else localStorage.setItem("djimic.firmware.online", JSON.stringify(appMode ? "on" : "off"));
 // Fresh state on every load: no remembered folder or file kind.
 localStorage.removeItem("djimic.recordings.dest");
 localStorage.removeItem("djimic.recordings.kind");
@@ -78,6 +83,19 @@ async function fakeCopy() {
   return { dest: "/Volumes/MIC2_RX/DJI_Mic_2_RX_FW_V01.04.00.30.bin", bytes: total, already_there: false, other_bins: [] };
 }
 
+// Updating the app: download progress, then "installing", then (in the real
+// app) a restart.
+async function fakeAppUpdate() {
+  const total = 14_200_000;
+  for (let done = 0; done <= total; done += total / 25) {
+    await emit("app-update-progress", { done, total, installing: false });
+    await new Promise((r) => setTimeout(r, 80));
+  }
+  if (appMode === "fail") throw "error sending request for url (https://github.com/…)";
+  await emit("app-update-progress", { done: 0, total: null, installing: true });
+  return new Promise(() => {});
+}
+
 mockWindows("main");
 mockIPC(
   (cmd, args) => {
@@ -100,6 +118,14 @@ mockIPC(
       case "firmware_install":
         return fakeCopy();
       case "firmware_eject":
+        return null;
+      case "plugin:app|version":
+        return "1.8.0";
+      case "app_update_check":
+        return appMode ? { version: "1.9.0", current: "1.8.0", date: "2026-12-09", install: appMode !== "download" } : null;
+      case "app_update_install":
+        return fakeAppUpdate();
+      case "open_app_page":
         return null;
       // Pairing waits for the person to confirm on the unit: never resolve,
       // the steps come from demo.step().

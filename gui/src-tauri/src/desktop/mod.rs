@@ -7,6 +7,7 @@ use crate::commands;
 mod firmware;
 mod locale;
 mod recordings;
+mod update;
 mod wireless;
 
 use std::sync::Arc;
@@ -489,11 +490,15 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         // Folder picker for importing recordings (used from Rust only).
         .plugin(tauri_plugin_dialog::init())
+        // Updates the app itself, only when asked (see update.rs).
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(locale::LocaleState::default())
         .manage(recordings::RecordingsState::default())
         .manage(wireless::WirelessState::default())
         .manage(manager)
         .setup(move |app| {
+            #[cfg(feature = "update-selftest")]
+            update::selftest(app.handle());
             // Set the window icon explicitly so the titlebar and taskbar show it
             // even when the desktop-file association is unavailable (e.g. X11).
             if let Some(window) = app.get_webview_window("main") {
@@ -670,6 +675,9 @@ pub fn run() {
             firmware::firmware_install,
             firmware::firmware_eject,
             firmware::firmware_reveal,
+            update::app_update_check,
+            update::app_update_install,
+            update::open_app_page,
             wireless::wireless_connect,
             wireless::wireless_cancel,
             wireless::wireless_transmitter,

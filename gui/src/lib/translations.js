@@ -1929,6 +1929,17 @@ Object.assign(nl, {
 
 Object.assign(es, {
   // Firmware update (DJI Mic 2, DJI Mic 2021)
+  // Updating Mic Control itself (desktop)
+  "Mic Control {version} is available (you have {current}).": "Ya está disponible Mic Control {version} (tienes la {current}).",
+  "Update and restart": "Actualizar y reiniciar",
+  "Downloading Mic Control {version}…": "Descargando Mic Control {version}…",
+  "Downloading Mic Control {version}… {percent}%": "Descargando Mic Control {version}… {percent} %",
+  "Installing Mic Control {version}…": "Instalando Mic Control {version}…",
+  "The update didn't work: {error}": "La actualización no ha funcionado: {error}",
+  "Stop recording first": "Para de grabar primero",
+  "Check online for updates? Once a day the app downloads a short list of versions (Mic Control and DJI firmware) from {host}. Nothing about you or your microphones is sent.": "¿Buscar actualizaciones en línea? Una vez al día la app descarga una lista corta de versiones (de Mic Control y del firmware de DJI) de {host}. No se envía nada sobre ti ni sobre tus micrófonos.",
+  "Check online for updates to Mic Control and DJI firmware (once a day, nothing about you is sent)": "Buscar en línea actualizaciones de Mic Control y del firmware de DJI (una vez al día, no se envía nada sobre ti)",
+  // Firmware wizard and notice
   "{unit} · {name}: DJI firmware {latest} is available (installed: {installed}).": "{unit} · {name}: está disponible el firmware {latest} de DJI (instalado: {installed}).",
   "New DJI firmware: {list}.": "Firmware nuevo de DJI: {list}.",
   "installed: {installed}": "instalado: {installed}",
@@ -1994,6 +2005,17 @@ Object.assign(es, {
 });
 Object.assign(fr, {
   // Firmware update (DJI Mic 2, DJI Mic 2021)
+  // Updating Mic Control itself (desktop)
+  "Mic Control {version} is available (you have {current}).": "Mic Control {version} est disponible (vous avez la {current}).",
+  "Update and restart": "Mettre à jour et redémarrer",
+  "Downloading Mic Control {version}…": "Téléchargement de Mic Control {version}…",
+  "Downloading Mic Control {version}… {percent}%": "Téléchargement de Mic Control {version}… {percent} %",
+  "Installing Mic Control {version}…": "Installation de Mic Control {version}…",
+  "The update didn't work: {error}": "La mise à jour n'a pas fonctionné : {error}",
+  "Stop recording first": "Arrêtez d'abord l'enregistrement",
+  "Check online for updates? Once a day the app downloads a short list of versions (Mic Control and DJI firmware) from {host}. Nothing about you or your microphones is sent.": "Rechercher des mises à jour en ligne ? Une fois par jour, l'app télécharge une courte liste de versions (de Mic Control et du firmware DJI) depuis {host}. Rien sur vous ni sur vos micros n'est envoyé.",
+  "Check online for updates to Mic Control and DJI firmware (once a day, nothing about you is sent)": "Rechercher en ligne les mises à jour de Mic Control et du firmware DJI (une fois par jour, rien sur vous n'est envoyé)",
+  // Firmware wizard and notice
   "{unit} · {name}: DJI firmware {latest} is available (installed: {installed}).": "{unit} · {name} : le firmware DJI {latest} est disponible (installé : {installed}).",
   "New DJI firmware: {list}.": "Nouveau firmware DJI : {list}.",
   "installed: {installed}": "installé : {installed}",
@@ -2059,6 +2081,17 @@ Object.assign(fr, {
 });
 Object.assign(it, {
   // Firmware update (DJI Mic 2, DJI Mic 2021)
+  // Updating Mic Control itself (desktop)
+  "Mic Control {version} is available (you have {current}).": "È disponibile Mic Control {version} (hai la {current}).",
+  "Update and restart": "Aggiorna e riavvia",
+  "Downloading Mic Control {version}…": "Download di Mic Control {version}…",
+  "Downloading Mic Control {version}… {percent}%": "Download di Mic Control {version}… {percent}%",
+  "Installing Mic Control {version}…": "Installazione di Mic Control {version}…",
+  "The update didn't work: {error}": "L'aggiornamento non è riuscito: {error}",
+  "Stop recording first": "Prima ferma la registrazione",
+  "Check online for updates? Once a day the app downloads a short list of versions (Mic Control and DJI firmware) from {host}. Nothing about you or your microphones is sent.": "Cercare aggiornamenti online? Una volta al giorno l'app scarica un breve elenco di versioni (di Mic Control e del firmware DJI) da {host}. Non viene inviato nulla su di te o sui tuoi microfoni.",
+  "Check online for updates to Mic Control and DJI firmware (once a day, nothing about you is sent)": "Cerca online aggiornamenti di Mic Control e del firmware DJI (una volta al giorno, non viene inviato nulla su di te)",
+  // Firmware wizard and notice
   "{unit} · {name}: DJI firmware {latest} is available (installed: {installed}).": "{unit} · {name}: è disponibile il firmware DJI {latest} (installato: {installed}).",
   "New DJI firmware: {list}.": "Nuovo firmware DJI: {list}.",
   "installed: {installed}": "installato: {installed}",
@@ -2124,6 +2157,17 @@ Object.assign(it, {
 });
 Object.assign(de, {
   // Firmware update (DJI Mic 2, DJI Mic 2021)
+  // Updating Mic Control itself (desktop)
+  "Mic Control {version} is available (you have {current}).": "Mic Control {version} ist verfügbar (du hast {current}).",
+  "Update and restart": "Aktualisieren und neu starten",
+  "Downloading Mic Control {version}…": "Mic Control {version} wird geladen…",
+  "Downloading Mic Control {version}… {percent}%": "Mic Control {version} wird geladen… {percent} %",
+  "Installing Mic Control {version}…": "Mic Control {version} wird installiert…",
+  "The update didn't work: {error}": "Das Update hat nicht geklappt: {error}",
+  "Stop recording first": "Beende zuerst die Aufnahme",
+  "Check online for updates? Once a day the app downloads a short list of versions (Mic Control and DJI firmware) from {host}. Nothing about you or your microphones is sent.": "Online nach Updates suchen? Einmal am Tag lädt die App eine kurze Versionsliste (Mic Control und DJI-Firmware) von {host}. Über dich oder deine Mikrofone wird nichts gesendet.",
+  "Check online for updates to Mic Control and DJI firmware (once a day, nothing about you is sent)": "Online nach Updates für Mic Control und DJI-Firmware suchen (einmal am Tag, über dich wird nichts gesendet)",
+  // Firmware wizard and notice
   "{unit} · {name}: DJI firmware {latest} is available (installed: {installed}).": "{unit} · {name}: DJI-Firmware {latest} ist verfügbar (installiert: {installed}).",
   "New DJI firmware: {list}.": "Neue DJI-Firmware: {list}.",
   "installed: {installed}": "installiert: {installed}",
@@ -2189,6 +2233,17 @@ Object.assign(de, {
 });
 Object.assign(nl, {
   // Firmware update (DJI Mic 2, DJI Mic 2021)
+  // Updating Mic Control itself (desktop)
+  "Mic Control {version} is available (you have {current}).": "Mic Control {version} is beschikbaar (je hebt {current}).",
+  "Update and restart": "Bijwerken en herstarten",
+  "Downloading Mic Control {version}…": "Mic Control {version} downloaden…",
+  "Downloading Mic Control {version}… {percent}%": "Mic Control {version} downloaden… {percent}%",
+  "Installing Mic Control {version}…": "Mic Control {version} installeren…",
+  "The update didn't work: {error}": "De update is niet gelukt: {error}",
+  "Stop recording first": "Stop eerst met opnemen",
+  "Check online for updates? Once a day the app downloads a short list of versions (Mic Control and DJI firmware) from {host}. Nothing about you or your microphones is sent.": "Online controleren op updates? Eén keer per dag downloadt de app een korte lijst met versies (van Mic Control en DJI-firmware) van {host}. Er wordt niets over jou of je microfoons verzonden.",
+  "Check online for updates to Mic Control and DJI firmware (once a day, nothing about you is sent)": "Online controleren op updates van Mic Control en DJI-firmware (één keer per dag, er wordt niets over jou verzonden)",
+  // Firmware wizard and notice
   "{unit} · {name}: DJI firmware {latest} is available (installed: {installed}).": "{unit} · {name}: DJI-firmware {latest} is beschikbaar (geïnstalleerd: {installed}).",
   "New DJI firmware: {list}.": "Nieuwe DJI-firmware: {list}.",
   "installed: {installed}": "geïnstalleerd: {installed}",

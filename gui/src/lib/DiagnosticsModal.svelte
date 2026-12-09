@@ -3,7 +3,7 @@
   import { t, tError } from "./i18n.js";
   import { diagnostics, openIssues } from "./api.js";
   import { online, setOnline } from "./firmwareCheck.js";
-  let { onclose, onfirmware = null } = $props();
+  let { onclose, onfirmware = null, desktop = false } = $props();
 
   let report = $state("");
   let loading = $state(true);
@@ -100,7 +100,9 @@
     {/if}
     <label class="foot check">
       <input type="checkbox" checked={$online === "on"} onchange={(e) => setOnline(e.currentTarget.checked)} />
-      {$t("Check online for new DJI firmware (once a day, nothing about you is sent)")}
+      {desktop
+        ? $t("Check online for updates to Mic Control and DJI firmware (once a day, nothing about you is sent)")
+        : $t("Check online for new DJI firmware (once a day, nothing about you is sent)")}
     </label>
     {#if onfirmware}
       <p class="foot">

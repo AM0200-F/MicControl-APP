@@ -1,4 +1,5 @@
-// Is there newer DJI firmware for the connected microphones?
+// Is there newer DJI firmware for the connected microphones, or a newer
+// Mic Control (desktop)?
 //
 // The latest versions come from DJI's release notes and ship with the app
 // (firmware-latest.json). If the user allows it, the app also fetches the same
@@ -8,13 +9,19 @@
 //
 // The receiver is looked up by the app's model id, each transmitter by the
 // product name it reports (a Mobile Receiver can carry Mic 2 transmitters).
+//
+// The same switch covers the app itself on desktop: once a day the Rust side
+// reads miccontrol.app/app-update.json (`app_update_check`, see update.rs).
 import { writable } from "svelte/store";
+import { getVersion } from "@tauri-apps/api/app";
 import bundled from "./firmware-latest.json";
+import { appUpdateCheck } from "./api.js";
 
 export const ONLINE_URL = "https://miccontrol.app/firmware.json";
 const PREF_KEY = "djimic.firmware.online"; // "on" | "off" | unset (not asked yet)
 const CACHE_KEY = "djimic.firmware.cache"; // { fetched, data }
-const IGNORED_KEY = "djimic.firmware.ignored"; // ["mic-3@03.01.00.10", …]
+const IGNORED_KEY = "djimic.firmware.ignored"; // ["mic-3@03.01.00.10", "app@1.9.0", …]
+const APP_KEY = "djimic.app.update"; // { fetched, data: { version, current, date, install } | null }
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** Products the app has a downloads page for (see `open_firmware_page`). */
@@ -103,8 +110,13 @@ export function setOnline(on) {
   pref = v;
   write(PREF_KEY, v);
   online.set(v);
-  if (on) refresh();
-  else table.set(BUNDLED);
+  if (on) {
+    refresh();
+    if (appChecks) refreshApp();
+  } else {
+    table.set(BUNDLED);
+    appUpdate.set(null);
+  }
 }
 
 /** Hide the notice for this version of a product. */
@@ -150,6 +162,51 @@ export function updatesFor(status, data, hidden = []) {
     if (tx) add("tx", i, data.transmitters[tx.product_name], tx.firmware);
   });
   return out;
+}
+
+// ---- Mic Control itself (desktop) ----
+
+/** "1.10.0" > "1.9.2" */
+export function appNewer(latest, current) {
+  const a = String(latest).split(".").map(Number);
+  const b = String(current).split(".").map(Number);
+  if (a.length !== 3 || b.length !== 3 || [...a, ...b].some((n) => !Number.isInteger(n))) return false;
+  for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] > b[i];
+  return false;
+}
+
+let appChecks = false;
+
+/** A newer Mic Control: { version, current, date, install }, or null. */
+export const appUpdate = writable(null);
+
+/**
+ * Ask whether there's a newer Mic Control, if allowed and not asked in the last
+ * day. Desktop only: the first call turns it on for `setOnline` too.
+ */
+export async function refreshApp(force = false) {
+  appChecks = true;
+  if (pref !== "on") return;
+  let running = null;
+  try {
+    running = await getVersion();
+  } catch {
+    // Not in the app (tests): compare with what the check reported.
+  }
+  const still = (d) => d && appNewer(d.version, running ?? d.current) ? d : null;
+  const cache = read(APP_KEY, null);
+  if (!force && cache?.fetched && Date.now() - cache.fetched < DAY_MS) {
+    appUpdate.set(still(cache.data));
+    return;
+  }
+  try {
+    const data = await appUpdateCheck();
+    write(APP_KEY, { fetched: Date.now(), data: data ?? null });
+    appUpdate.set(still(data));
+  } catch {
+    // Offline, or miccontrol.app unreachable: try again next start.
+    appUpdate.set(still(cache?.data));
+  }
 }
 
 /** Latest known version of a product, for the firmware wizard. */

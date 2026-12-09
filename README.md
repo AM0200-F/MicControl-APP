@@ -128,7 +128,14 @@ then plug the receiver into the phone's USB-C port. See [Android](#android).
   Mic 2 transmitter, the firmware guide. If you allow it (it asks once; the
   switch is in the diagnostic report), it also downloads the same list from
   `miccontrol.app/firmware.json` once a day, sending nothing about you or
-  your microphones. That's the app's only internet connection.
+  your microphones.
+- **App updates** (desktop, since 1.9.0): with the same switch on, the app
+  also reads `miccontrol.app/app-update.json` once a day and, when there's a
+  newer Mic Control, offers to download it, check its signature, install it
+  and restart. The portable Windows exe and the Linux .deb and .rpm only get
+  a link to the download page. These two daily requests are the app's only
+  internet connections, and only if you allow them. See
+  [docs/app-updates.md](docs/app-updates.md).
 - **Dark and light themes**, following the system by default.
 - **Languages**: English, Español (España), Français, Italiano, Deutsch and
   Nederlands. The app starts in the system language and can be changed from

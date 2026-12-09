@@ -35,6 +35,8 @@ tauri-plugin-autostart = "2"
 tauri-plugin-dialog = "2"
 recordings = { workspace = true, features = ["wireless"] }
 link = { workspace = true }
+# Updates the app itself when the user allows online checks (desktop/update.rs).
+tauri-plugin-updater = "2"
 
 [target.'cfg(all(unix, not(any(target_os = "android", target_os = "ios"))))'.dependencies]
 signal-hook = "0.3"
@@ -46,3 +48,6 @@ libc = "0.2"
 # Enabled automatically by `cargo tauri build`; makes the binary serve its
 # embedded frontend instead of connecting to the dev server. Do not remove.
 custom-protocol = ["tauri/custom-protocol"]
+# Test builds only: with DJIMIC_UPDATE_SELFTEST=1 the app installs the update
+# from DJIMIC_UPDATE_URL as soon as it starts (desktop/update.rs).
+update-selftest = []

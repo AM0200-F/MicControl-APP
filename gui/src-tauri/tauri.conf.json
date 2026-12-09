@@ -25,6 +25,16 @@
       "csp": null
     }
   },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEQyQkEyNjZCRjRGMEFCNEEKUldSS3EvRDBheWE2MG8zbXVyK25pSzUyWkt4QWtoM2Q4N05xY3BSenI2akRMVC9pYm94cDltb2gK",
+      "endpoints": ["https://miccontrol.app/app-update.json"],
+      "dangerousInsecureTransportProtocol": false,
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  },
   "bundle": {
     "active": true,
     "publisher": "DJI Mic Control",
