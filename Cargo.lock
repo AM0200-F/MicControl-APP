@@ -635,6 +635,7 @@ dependencies = [
  "anyhow",
  "clap",
  "device",
+ "recordings",
  "serde_json",
 ]
 

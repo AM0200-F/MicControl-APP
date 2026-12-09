@@ -883,3 +883,26 @@ Not tested on hardware by this project.
 No USB control interface has been documented for the DJI Mic 2's own
 receiver or for the original DJI Mic (2021). The Mic 2's USB ids seen in the
 wild (`2ca3:002d`, `2ca3:0a69`) are file-transfer (MTP) modes.
+
+### Firmware update (DJI Mimo) — not captured yet
+
+The Mic 3 and the Mic Mini are updated only by DJI Mimo: the receiver through
+the phone adapter or a direct connection, then the receiver updates the
+transmitters in the charging case. None of the captures behind this document
+contain an update. The DJI Mic 2 and DJI Mic (2021) don't need this: their
+`.bin` from dji.com is copied to the unit's USB drive (`recordings::firmware`).
+
+To capture one when Mimo next offers an update, use the **direct connection**
+(BLE + Wi-Fi), not the phone adapter, whose USB traffic can't be recorded on
+the phone. Record both at once: PacketLogger for Bluetooth and `rvictl` for
+all the phone's network traffic, which covers the package download from DJI
+and its transfer to the unit's access point. Note each unit's firmware version
+before and after. Things to find out:
+
+- which DUML commands start, carry and finish the update; the drones' general
+  set uses `0x00/0x07` (enter upgrade mode), `0x08` (data), `0x09` (end) and
+  `0x0c` (status push), unconfirmed here;
+- whether the package crosses the unit's Wi-Fi in the clear, so it can be
+  rebuilt byte for byte from the capture;
+- where Mimo downloads it from, and whether that URL is public;
+- how the receiver passes the update on to the transmitters.

@@ -33,3 +33,43 @@ export function diagnostics() {
 export function openIssues() {
   return invoke("open_issues");
 }
+
+// Firmware for the DJI Mic 2 and DJI Mic (2021): a .bin from dji.com copied
+// to the unit's USB drive. Desktop only.
+
+/**
+ * Open a product's downloads page on dji.com: "mic-3", "mic-mini",
+ * "mobile-rx", "mic-2" or "mic-1". Desktop and mobile.
+ */
+export function openFirmwarePage(product) {
+  return invoke("open_firmware_page", { product });
+}
+
+/** Mounted drives: { path, name, dji_transmitter, model, needs_mimo, bins }. */
+export function firmwareDrives() {
+  return invoke("firmware_drives");
+}
+
+/** Ask for the downloaded .bin; resolves to its path or null. */
+export function firmwarePickFile() {
+  return invoke("firmware_pick_file");
+}
+
+/**
+ * Copy and check the firmware on a drive. Resolves to { dest, bytes,
+ * already_there, other_bins }; rejects with { kind, detail }.
+ * Progress arrives as `firmware-progress` events ({ done, total }).
+ */
+export function firmwareInstall(file, drive) {
+  return invoke("firmware_install", { file, drive });
+}
+
+/** Show the .bin in Finder / File Explorer, to copy it by hand. */
+export function firmwareReveal(file) {
+  return invoke("firmware_reveal", { file });
+}
+
+/** Safely remove the drive. */
+export function firmwareEject(drive) {
+  return invoke("firmware_eject", { drive });
+}

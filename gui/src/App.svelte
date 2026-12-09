@@ -8,6 +8,9 @@
   import DevicePanel from "./lib/DevicePanel.svelte";
   import UdevModal from "./lib/UdevModal.svelte";
   import DiagnosticsModal from "./lib/DiagnosticsModal.svelte";
+  import FirmwareWizard from "./lib/FirmwareWizard.svelte";
+  import FirmwareNotice from "./lib/FirmwareNotice.svelte";
+  import * as firmwareCheck from "./lib/firmwareCheck.js";
   import SupportCard from "./lib/SupportCard.svelte";
   import RecordingsPanel from "./lib/RecordingsPanel.svelte";
   import WirelessWizard from "./lib/WirelessWizard.svelte";
@@ -93,6 +96,14 @@
 
   let showUdev = $state(false);
   let showDiagnostics = $state(false);
+  let showFirmware = $state(false);
+  let firmwareModel = $state(null);
+  function openFirmware(model = null) {
+    firmwareModel = model;
+    showFirmware = true;
+  }
+  // At most once a day, and only if the user allowed it (firmwareCheck.js).
+  firmwareCheck.refresh();
   let udev = $state(null);
 
   const devices = $derived(snap?.devices ?? []);
@@ -458,6 +469,10 @@
     </div>
   {/if}
 
+  {#if selectedDevice && rawStatus}
+    <FirmwareNotice status={rawStatus} onwizard={isMobile ? null : openFirmware} />
+  {/if}
+
   <main class="main">
     {#if selectedDevice && status}
       <DevicePanel
@@ -495,6 +510,11 @@
           <button class="ph-diag" onclick={() => (showDiagnostics = true)}>
             {$t("Microphone not detected? Get a diagnostic report")}
           </button>
+          {#if !isMobile}
+            <button class="ph-diag ph-fw" onclick={() => openFirmware()}>
+              {$t("Update the firmware of a DJI Mic 2 or DJI Mic (2021)")}
+            </button>
+          {/if}
         </div>
       </div>
     {/if}
@@ -528,7 +548,14 @@
 {/if}
 
 {#if showDiagnostics}
-  <DiagnosticsModal onclose={() => (showDiagnostics = false)} />
+  <DiagnosticsModal
+    onclose={() => (showDiagnostics = false)}
+    onfirmware={isMobile ? null : () => ((showDiagnostics = false), openFirmware())}
+  />
+{/if}
+
+{#if showFirmware}
+  <FirmwareWizard initial={firmwareModel} onclose={() => (showFirmware = false)} />
 {/if}
 
 <style>
@@ -815,6 +842,9 @@
     font-size: 12.5px;
     text-decoration: underline;
     text-underline-offset: 3px;
+  }
+  .ph-fw {
+    margin-top: 2px;
   }
   .ph-diag:hover {
     color: var(--text);

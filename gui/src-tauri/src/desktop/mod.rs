@@ -4,6 +4,7 @@
 //! instance, close-to-tray. None of this exists on mobile.
 
 use crate::commands;
+mod firmware;
 mod locale;
 mod recordings;
 mod wireless;
@@ -655,6 +656,7 @@ pub fn run() {
             commands::open_support,
             commands::diagnostics,
             commands::open_issues,
+            commands::open_firmware_page,
             recordings::recordings_scan,
             recordings::recordings_default_dest,
             recordings::recordings_pick_dest,
@@ -663,6 +665,11 @@ pub fn run() {
             recordings::recordings_delete,
             recordings::recordings_open_dest,
             recordings::recordings_eject,
+            firmware::firmware_drives,
+            firmware::firmware_pick_file,
+            firmware::firmware_install,
+            firmware::firmware_eject,
+            firmware::firmware_reveal,
             wireless::wireless_connect,
             wireless::wireless_cancel,
             wireless::wireless_transmitter,

@@ -53,6 +53,8 @@ const ERRORS = [
   [/^the transmitter didn't start its file server$/, "The transmitter didn't start its file server."],
   [/^file list: (.+)$/, "Couldn't read the list of recordings: {detail}"],
   [/^cancelled$/, "Cancelled."],
+  [/^Wait for the copy to finish$/, "Wait for the copy to finish."],
+  [/^That drive is no longer connected$/, "That drive is no longer connected."],
 ];
 
 /** `$tError(message)` → a backend error in the current language. */

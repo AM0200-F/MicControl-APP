@@ -145,6 +145,7 @@ pub fn run() {
             commands::open_support,
             commands::diagnostics,
             commands::open_issues,
+            commands::open_firmware_page,
         ])
         .run(tauri::generate_context!())
         .expect("error while running DJI Mic Control");

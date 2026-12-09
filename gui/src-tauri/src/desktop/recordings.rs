@@ -144,12 +144,12 @@ fn run(cmd: &mut Command) -> Result<(), String> {
 }
 
 #[cfg(target_os = "macos")]
-fn eject(mount: &Path) -> Result<(), String> {
+pub(super) fn eject(mount: &Path) -> Result<(), String> {
     run(Command::new("/usr/sbin/diskutil").arg("eject").arg(mount))
 }
 
 #[cfg(windows)]
-fn eject(mount: &Path) -> Result<(), String> {
+pub(super) fn eject(mount: &Path) -> Result<(), String> {
     use std::os::windows::process::CommandExt;
     const CREATE_NO_WINDOW: u32 = 0x0800_0000;
     // "E:\" → "E:"; the Explorer "Eject" verb flushes and removes the drive.
@@ -164,7 +164,7 @@ fn eject(mount: &Path) -> Result<(), String> {
 }
 
 #[cfg(all(unix, not(target_os = "macos")))]
-fn eject(mount: &Path) -> Result<(), String> {
+pub(super) fn eject(mount: &Path) -> Result<(), String> {
     // udisks-mounted drives (the desktop default) unmount without root.
     run(Command::new("gio").args(["mount", "-e"]).arg(mount)).or_else(|_| run(Command::new("umount").arg(mount)))
 }

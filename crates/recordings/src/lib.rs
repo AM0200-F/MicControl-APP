@@ -4,8 +4,10 @@
 //! transmitter in the charging case (or on its magnetic cable) and the case
 //! plugged in over USB-C, each transmitter mounts as its own USB drive. This
 //! crate finds those drives ([`Scanner`]), describes the takes on them, and
-//! copies them off with verification ([`import`]).
+//! copies them off with verification ([`import`]). [`firmware`] puts an
+//! official `.bin` on a DJI Mic 2 or DJI Mic (2021) drive.
 
+pub mod firmware;
 pub mod import;
 mod scan;
 pub mod wav;

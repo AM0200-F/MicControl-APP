@@ -59,10 +59,33 @@ enum Command {
     /// Print a troubleshooting report (DJI USB devices, what they sent and
     /// how they answered) to paste into a bug report.
     Diagnose,
+    /// Put an official firmware file on a DJI Mic 2 or DJI Mic (2021).
+    #[command(subcommand)]
+    Firmware(FirmwareCommand),
+}
+
+#[derive(Subcommand)]
+enum FirmwareCommand {
+    /// List the drives the firmware could go on.
+    Drives,
+    /// Copy a `.bin` downloaded from dji.com to the root of a unit's drive
+    /// and check the copy. Unplug the unit afterwards to start the update.
+    /// The Mic 3 and the Mic Mini are updated with DJI Mimo instead.
+    Install {
+        /// The firmware file (`.bin`) from the model's downloads page.
+        file: std::path::PathBuf,
+        /// The unit's drive, e.g. `/Volumes/MIC2_TX` or `E:\`.
+        #[arg(long)]
+        drive: std::path::PathBuf,
+    },
 }
 
 fn main() -> Result<()> {
     let cli = Cli::parse();
+    // Firmware files go over USB mass storage: no receiver needed.
+    if let Command::Firmware(cmd) = cli.command {
+        return firmware(cmd, cli.json);
+    }
     let mgr = DeviceManager::new();
     mgr.refresh();
 
@@ -74,6 +97,7 @@ fn main() -> Result<()> {
             print!("{}", mgr.diagnostics(env!("CARGO_PKG_VERSION")));
             Ok(())
         }
+        Command::Firmware(_) => unreachable!("handled above"),
         Command::Status => {
             let id = resolve(&mgr, cli.device.as_deref())?;
             let status = wait_identity(&mgr, &id, wait_connected(&mgr, &id)?);
@@ -93,6 +117,57 @@ fn main() -> Result<()> {
             }
             .with_context(|| format!("setting {setting} = {value}"))?;
             println!("{setting} = {value}  (sent)");
+            Ok(())
+        }
+    }
+}
+
+fn firmware(cmd: FirmwareCommand, json: bool) -> Result<()> {
+    use recordings::firmware;
+    match cmd {
+        FirmwareCommand::Drives => {
+            let drives = firmware::drives();
+            if json {
+                println!("{}", serde_json::to_string_pretty(&drives)?);
+            } else if drives.is_empty() {
+                println!("No drives mounted. Plug in the unit over USB-C (Mic 2 receiver: without the phone adapter).");
+            } else {
+                for d in drives {
+                    let tag = match (&d.model, d.needs_mimo) {
+                        (Some(m), true) => format!("  [{m}: update it with DJI Mimo]"),
+                        (Some(m), false) => format!("  [{m}]"),
+                        (None, _) if d.dji_transmitter => "  [DJI transmitter]".to_string(),
+                        _ => String::new(),
+                    };
+                    println!("{}  {}{tag}", d.name, d.path.display());
+                    for b in d.bins {
+                        println!("    already has {b}");
+                    }
+                }
+            }
+            Ok(())
+        }
+        FirmwareCommand::Install { file, drive } => {
+            match firmware::check_drive(&drive) {
+                Err(firmware::Error::NotADrive) => {
+                    bail!("{} isn't a mounted drive; see `djimic firmware drives`", drive.display())
+                }
+                r => r?,
+            }
+            let out = firmware::install(&file, &drive, |_, _| {})?;
+            if json {
+                println!("{}", serde_json::to_string_pretty(&out)?);
+                return Ok(());
+            }
+            if out.already_there {
+                println!("{} is already on the drive, identical.", out.dest.display());
+            } else {
+                println!("Copied and checked: {} ({} bytes).", out.dest.display(), out.bytes);
+            }
+            for b in &out.other_bins {
+                println!("Warning: {b} is also on the drive; delete it so the unit doesn't install it instead.");
+            }
+            println!("Now eject the drive and unplug the unit. Its status LED blinks red and green while it updates; don't power it off.");
             Ok(())
         }
     }

@@ -115,6 +115,20 @@ then plug the receiver into the phone's USB-C port. See [Android](#android).
   settings. The receiver disconnects its transmitters in that mode, and the
   computer's Wi-Fi is taken while connected (a cable connection keeps
   working).
+- **Firmware updates for the DJI Mic 2 and DJI Mic (2021)** (desktop): a
+  short guide opens DJI's download page, puts the official `.bin` you
+  downloaded on the unit's USB drive, checks the copy byte for byte and
+  explains how to finish (eject, unplug, wait for the light). The firmware
+  itself always comes from dji.com. The Mic 3 and the Mic Mini are updated
+  with DJI Mimo, whose update protocol isn't documented.
+- **New firmware notice**: the app knows the latest DJI firmware for the Mic 3,
+  Mic Mini, Mobile Receiver, Mic 2 and Mic (2021) (from DJI's release notes,
+  in `gui/src/lib/firmware-latest.json`) and shows a bar when the receiver or
+  a transmitter runs an older version, with a link to DJI's page or, for a
+  Mic 2 transmitter, the firmware guide. If you allow it (it asks once; the
+  switch is in the diagnostic report), it also downloads the same list from
+  `miccontrol.app/firmware.json` once a day, sending nothing about you or
+  your microphones. That's the app's only internet connection.
 - **Dark and light themes**, following the system by default.
 - **Languages**: English, Español (España), Français, Italiano, Deutsch and
   Nederlands. The app starts in the system language and can be changed from
@@ -152,7 +166,8 @@ frames, with serial numbers cut to their last four characters.
 `djimic diagnose` prints the same report.
 
 Not supported: the **DJI Mic 2's own receiver** and the original **DJI Mic**
-(2021) — no USB control interface has been documented for them. Not
+(2021) — no USB control interface has been documented for them. Their
+firmware can still be updated from the app (see Features). Not
 available on the Mic 3 because the hardware doesn't offer it: Safety Track.
 Not yet implemented: timecode, monitor source selection, formatting the
 transmitters' storage, and changing the Mic 3's indoor/outdoor environment
@@ -174,6 +189,8 @@ cargo run -p cli -- set noise-cancel strong
 cargo run -p cli -- set --tx 1 voice-tone rich
 cargo run -p cli -- set lossless on
 cargo run -p cli -- diagnose
+cargo run -p cli -- firmware drives
+cargo run -p cli -- firmware install ~/Downloads/<firmware>.bin --drive /Volumes/<unit>
 ```
 
 `djimic status` shows every setting and its current value; the setting ids are

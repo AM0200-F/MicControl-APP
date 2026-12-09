@@ -2,7 +2,8 @@
 // transmitters, and the takes on both transmitters in the charging case.
 import settings from "./mic3-settings.json";
 
-const FW = "03.01.00.10";
+// `demo.html?fw=old`: an older firmware, so the "new firmware" bar shows.
+const FW = new URLSearchParams(globalThis.location?.search ?? "").get("fw") === "old" ? "03.00.02.30" : "03.01.00.10";
 export const DEST = "~/Music/DJI Mic";
 
 // Battery is the raw 1–7 gauge: 1 is full, 7 is empty.

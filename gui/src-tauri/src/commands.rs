@@ -112,6 +112,26 @@ pub fn open_support(app: AppHandle) -> Result<(), String> {
     open_support_page(&app)
 }
 
+/// DJI's downloads page (firmware, release notes) for each product the
+/// firmware check knows. Fixed here so the webview can't open other URLs.
+fn firmware_page(product: &str) -> Option<&'static str> {
+    Some(match product {
+        "mic-3" => "https://www.dji.com/mic-3/downloads",
+        "mic-mini" => "https://www.dji.com/mic-mini/downloads",
+        "mobile-rx" => "https://www.dji.com/mic-series-mobile-receiver/downloads",
+        "mic-2" => "https://www.dji.com/mic-2/downloads",
+        "mic-1" => "https://www.dji.com/mic/downloads",
+        _ => return None,
+    })
+}
+
+/// Open a product's downloads page on dji.com.
+#[tauri::command]
+pub fn open_firmware_page(app: AppHandle, product: String) -> Result<(), String> {
+    let url = firmware_page(&product).ok_or("Unknown product")?;
+    app.opener().open_url(url, None::<&str>).map_err(|e| e.to_string())
+}
+
 /// The troubleshooting report shown in the diagnostics window.
 #[tauri::command]
 pub async fn diagnostics(app: AppHandle, mgr: State<'_, Arc<DeviceManager>>) -> Result<String, String> {
