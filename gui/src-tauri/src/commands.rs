@@ -118,7 +118,9 @@ fn firmware_page(product: &str) -> Option<&'static str> {
     Some(match product {
         "mic-3" => "https://www.dji.com/mic-3/downloads",
         "mic-mini" => "https://www.dji.com/mic-mini/downloads",
-        "mobile-rx" => "https://www.dji.com/mic-series-mobile-receiver/downloads",
+        // The receiver has no downloads page of its own; the Mic Mini page lists
+        // its release notes.
+        "mobile-rx" => "https://www.dji.com/mic-mini/downloads",
         "mic-2" => "https://www.dji.com/mic-2/downloads",
         "mic-1" => "https://www.dji.com/mic/downloads",
         _ => return None,
