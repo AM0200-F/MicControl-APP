@@ -264,10 +264,21 @@ jobs:
             # and only then publishes it, so it never becomes "latest" without
             # them: releases/latest/download/<name> (which miccontrol.app
             # redirects to) keeps serving the previous version until then.
-            # Notes: GitHub's generated changelog, then links to the website's
+            # Notes: the tagged commit's message body (the "Release x.y.z"
+            # commit's bullet list, without trailers), a link to the website's
+            # changelog, GitHub's generated changelog, then links to the
             # setup guides (kept outside dist/ so they aren't uploaded).
             notes="$RUNNER_TEMP/notes.md"
-            gh api "repos/$GH_REPO/releases/generate-notes" -f tag_name="$TAG" --jq .body > "$notes"
+            gh api "repos/$GH_REPO/commits/$TAG" --jq .commit.message \
+              | tail -n +3 | grep -v -E '^(Co-Authored-By|Signed-off-by):' > "$RUNNER_TEMP/body.md" || true
+            {
+              if [ -s "$RUNNER_TEMP/body.md" ]; then
+                echo "## What's new"; echo; cat "$RUNNER_TEMP/body.md"; echo
+              fi
+              echo "Full list of changes in every version: https://miccontrol.app/changelog/"
+              echo
+              gh api "repos/$GH_REPO/releases/generate-notes" -f tag_name="$TAG" --jq .body
+            } > "$notes"
             printf '\n---\n\nNew here? Setup guide: https://miccontrol.app/en/dji-mic-3-mac/ · Troubleshooting: https://miccontrol.app/en/dji-mic-3-not-recognized-mac/\n' >> "$notes"
             printf '\nCode signing policy: https://github.com/%s/blob/main/docs/code-signing-policy.md\n' "$GH_REPO" >> "$notes"
             gh release create "$TAG" * --title "DJI Mic Control ${TAG#v}" --notes-file "$notes"
